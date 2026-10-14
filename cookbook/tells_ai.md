@@ -159,6 +159,32 @@ vinetas se reservan a antecedentes, listas de ensayos y conclusiones.
 Cuando hay peligro **se nombra el mecanismo**: "peligro de colapso", "peligro de serviciabilidad",
 "riesgo a terceros", "perdida de seccion".
 
+### Verbo «gobernar» en el informe tecnico (ES)
+
+`gobierna` · `gobernante` · `gobernar` para decir que una condicion manda sobre el diseno. Calca el
+*governs / governing* de la bibliografia en ingles; el registro tecnico en castellano no lo usa.
+
+| Ejemplo flag | Mejor |
+|---|---|
+| "la flexion gobierna el dimensionado" | "la flexion determina el dimensionado" |
+| "la combinacion gobernante" | "la combinacion mas exigente" |
+
+Reemplazo segun el sentido de la frase: `determina`, `fija`, `condiciona`, `controla`, `condicion mas
+exigente`. Releer la frase completa: un reemplazo a ciegas cambia el sentido.
+
+### Rastro de archivos en el cuerpo
+
+Fechas de creacion o exportacion del modelo, del listado o del plano ("listado exportado el 13/10",
+"modelo del 12/10") y el relato de lo recibido ("el archivo enviado no incluye..."). Es trazabilidad
+del autor. La fecha de emision en la caratula se conserva; las fechas de archivo y la recepcion no
+van al cuerpo.
+
+### Decision adoptada redactada como carencia
+
+Una exclusion que adopto el proyectista se escribe como ausencia del dato: "el listado de calculo no
+registra acciones de viento". Se redacta como decision del proyecto: "Se adopto no considerar la
+accion del viento". Lo que de verdad falta va como verificacion pendiente.
+
 ### Lo que NO es tic en este canal
 
 - **La negacion que enuncia un HECHO**: "no se observan indicios de ruina inminente", "las tres no
@@ -276,6 +302,9 @@ Algunos patrones cambian severidad segun canal:
 | Cita bibliografica | INFO | INFO | INFO | INFO | n/a | **BLOCK** |
 | Indice compuesto | WARN | WARN | WARN | WARN | WARN | **BLOCK** |
 | Ofrecer (1a pl.) | n/a | n/a | n/a | n/a | n/a | **BLOCK** |
+| Verbo «gobernar» (ES) | n/a | n/a | n/a | n/a | INFO | **BLOCK** |
+| Rastro de archivos | n/a | n/a | n/a | n/a | n/a | **BLOCK** |
+| Decision como carencia | n/a | n/a | n/a | n/a | n/a | **BLOCK** |
 
 El perfil del canal puede sobreescribir esta tabla declarando `severity_overrides:` en el bloque del canal.
 

@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.3] — 2026-10-14
+
+### Added
+
+- **Three more patterns in the technical-deliverable channel** of the tells library
+  (`cookbook/tells_ai.md`): the Spanish verb *gobernar* used as a calque of *governs* ("la
+  combinacion gobernante"), with replacements chosen by the sense of the sentence; file-trail
+  details in the body (creation or export dates of the model, listing or drawing, and narration of
+  what was received); and an exclusion adopted by the designer written as missing data instead of
+  as a project decision. The per-channel severity table gains three rows. The judge prompt's
+  generic list is unchanged: these patterns are channel-specific.
+
 ## [0.3.2] — 2026-09-25
 
 ### Added
