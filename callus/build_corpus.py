@@ -143,6 +143,24 @@ F13_EMOJI_DECORATIVO = re.compile(
 )
 F13_ARROW_REVIEW = re.compile(r"^\s*\w[\w\s]{1,30}\s*→\s*\w", re.MULTILINE)  # "Idea → correcta"
 
+# F14 — AI-written text pasted into a prompt (agent summaries, session briefs,
+# review replies). One hit of a strong marker, or two of a weak one, is enough:
+# none of these show up in typed or dictated messages.
+F14_STRONG = re.compile(
+    r"^\s*(\*\*)?(Summary|Handoff|Resumen( ejecutivo)?)(\*\*)?:?\s*$|"
+    r"^#{1,4} \S|"
+    r"F:[\w/.-]+\.\w+|```|"
+    r"^\W*Antes de (hacer|tocar) nada|leer en este orden",
+    re.IGNORECASE | re.MULTILINE,
+)
+F14_WEAK = (
+    re.compile(r"\*\*[^*\n]{2,60}\*\*"),  # bold spans
+    re.compile(r"^\s*\|.*\|.*\|\s*$", re.MULTILINE),  # table rows
+    re.compile("—"),  # em dash
+    re.compile("→"),  # arrow
+    re.compile("^\\s*•", re.MULTILINE),  # bullets pasted from a rendered page
+)
+
 PASTED_INTRO = re.compile(
     r"^\s*(justo (esto |me )?lei|te paso|miralo|mira esto|leete esto|"
     r"esto recibi|esto llego|me llego|esto me mandaron|"
@@ -255,6 +273,14 @@ def is_emoji_heavy_review(text: str) -> bool:
     return len(F13_ARROW_REVIEW.findall(text)) >= 3
 
 
+def is_pasted_ai_markup(text: str) -> bool:
+    """AI output pasted into a prompt: summary/brief openers, Codex file cites,
+    code fences, or two or more bold spans, table rows, em dashes or arrows."""
+    if F14_STRONG.search(text):
+        return True
+    return any(len(p.findall(text)) >= 2 for p in F14_WEAK)
+
+
 def filter_reason(text: str) -> str | None:
     if F1_HEAD.search(text):
         return "F1_codex_review_head"
@@ -278,6 +304,8 @@ def filter_reason(text: str) -> str | None:
         return "F10_markdown_dense"
     if code_fraction(text) > 0.5:
         return "F4_mostly_code"
+    if is_pasted_ai_markup(text):
+        return "F14_pasted_ai_markup"
     return None
 
 
